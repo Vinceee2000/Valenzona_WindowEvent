@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quest · Enhanced Gameplay</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- INITIAL LOADING SCREEN -->
+  <div id="initial-loading">
+    <div class="initial-loader">
+      <h1>EPIC QUEST</h1>
+      <div class="spinner"></div>
+      <p>LOADING ADVENTURE...</p>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="start-container">
+      <h1 class="game-title">⚔️ EPIC QUEST ⚔️</h1>
+      <p class="game-subtitle">A scrolling adventure awaits...</p>
+      <div class="game-info">
+        <div class="info-item">🎮 5 Levels</div>
+        <div class="info-item">🐉 Final Boss</div>
+        <div class="info-item">📱 Responsive HUD</div>
+      </div>
+      <div class="character-select">
+        <h3>Choose Your Hero</h3>
+        <div class="character-options">
+          <div class="character-option selected" data-character="warrior">
+            <div class="character-icon">⚔️</div>
+            <div>Warrior</div>
+          </div>
+          <div class="character-option" data-character="mage">
+            <div class="character-icon">🔮</div>
+            <div>Mage</div>
+          </div>
+          <div class="character-option" data-character="rogue">
+            <div class="character-icon">🗡️</div>
+            <div>Rogue</div>
+          </div>
+        </div>
+      </div>
+      <button id="start-button" class="start-btn">START QUEST</button>
+      <p class="start-hint">(scroll to unlock levels, boss appears at 70%)</p>
+    </div>
+  </div>
+
+  <!-- loading overlay -->
+  <div id="loading-overlay" class="hidden">
+    <div class="loader">LOADING YOUR QUEST…</div>
+  </div>
+
+  <!-- GAME CONTAINER -->
+  <div id="game-container" class="hidden">
+    <!-- fixed HUD -->
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">width / height</span>
+        <span class="hud-value" id="wh-display">1280 x 720</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">device</span>
+        <span class="hud-value" id="device-display">Desktop</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">hero</span>
+        <span class="hud-value" id="hero-display">Warrior</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">score</span>
+        <span class="hud-value" id="score-display">0</span>
+      </div>
+    </div>
+
+    <!-- progress bar -->
+    <div id="progress-container">
+      <div id="progress-fill"></div>
+    </div>
+
+    <!-- boss banner -->
+    <div id="boss-banner">🐉 BOSS APPROACHING! 🐉</div>
+
+    <!-- floating combat text container -->
+    <div id="combat-text-container"></div>
+
+    <main>
+      <!-- Hero Section with Interactive Elements -->
+      <section class="section hero" id="hero" data-level="hero">
+        <h2>⚔️ The Journey Begins</h2>
+        <p>Scroll down to unlock ancient levels and face the final boss.</p>
+        <div class="level-controls">
+          <button class="collect-btn" data-level="hero">💫 Collect Energy</button>
+          <span class="energy-display" id="hero-energy">Energy: 0/100</span>
+        </div>
+        <div class="badge">locked</div>
+        <div class="secret-area hidden" id="hero-secret">
+          <p>✨ You found a hidden path! +50 energy ✨</p>
+        </div>
+      </section>
+
+      <!-- Level 1 with Mini-game -->
+      <section class="section" id="level1" data-level="1">
+        <h2>🌲 1. Whispering Woods</h2>
+        <p>Move silently. The trees have eyes.</p>
+        <div class="level-controls">
+          <button class="explore-btn" data-level="1">🌿 Explore Forest</button>
+          <span class="energy-display" id="level1-energy">Energy: 0/100</span>
+        </div>
+        <div class="mini-game hidden" id="game1">
+          <p>Find the hidden path:</p>
+          <div class="tree-grid">
+            <div class="tree" data-tree="1">🌲</div>
+            <div class="tree" data-tree="2">🌲</div>
+            <div class="tree" data-tree="3">🌲</div>
+            <div class="tree" data-tree="4">🌲</div>
+            <div class="tree" data-tree="5">🌲</div>
+          </div>
+        </div>
+        <div class="badge">locked</div>
+      </section>
+
+      <!-- Level 2 with Puzzle -->
+      <section class="section" id="level2" data-level="2">
+        <h2>⛰️ 2. Crag of Trials</h2>
+        <p>Riddles in the stone.</p>
+        <div class="level-controls">
+          <button class="puzzle-btn" data-level="2">🪨 Solve Riddle</button>
+          <span class="energy-display" id="level2-energy">Energy: 0/100</span>
+        </div>
+        <div class="puzzle hidden" id="puzzle2">
+          <p class="riddle">"I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?"</p>
+          <input type="text" class="riddle-input" placeholder="Your answer...">
+          <button class="submit-riddle">Answer</button>
+          <p class="riddle-feedback"></p>
+        </div>
+        <div class="badge">locked</div>
+      </section>
+
+      <!-- Level 3 with Memory Game -->
+      <section class="section" id="level3" data-level="3">
+        <h2>💧 3. Abyss Lagoon</h2>
+        <p>Sunken memories block your way.</p>
+        <div class="level-controls">
+          <button class="memory-btn" data-level="3">💭 Dive Deep</button>
+          <span class="energy-display" id="level3-energy">Energy: 0/100</span>
+        </div>
+        <div class="memory-game hidden" id="game3">
+          <p>Remember the sequence:</p>
+          <div class="memory-sequence">
+            <span class="memory-symbol">🐚</span>
+            <span class="memory-symbol">🐟</span>
+            <span class="memory-symbol">🐠</span>
+            <span class="memory-symbol">🐡</span>
+          </div>
+          <button class="memory-start">Start Challenge</button>
+        </div>
+        <div class="badge">locked</div>
+      </section>
+
+      <!-- Level 4 with Combat -->
+      <section class="section" id="level4" data-level="4">
+        <h2>🔥 4. Ember Hollow</h2>
+        <p>Heat and shadows merge.</p>
+        <div class="level-controls">
+          <button class="combat-btn" data-level="4">⚔️ Enter Combat</button>
+          <span class="energy-display" id="level4-energy">Energy: 0/100</span>
+        </div>
+        <div class="combat-area hidden" id="combat4">
+          <div class="enemy">
+            <div class="enemy-sprite">👹</div>
+            <div class="enemy-health">Fire Elemental: 30/30 HP</div>
+          </div>
+          <div class="combat-actions">
+            <button class="combat-attack">⚡ Attack</button>
+            <button class="combat-defend">🛡️ Defend</button>
+            <button class="combat-special">💥 Special</button>
+          </div>
+        </div>
+        <div class="badge">locked</div>
+      </section>
+
+      <!-- Final BOSS section with Epic Battle -->
+      <section class="section boss-section" id="boss" data-level="boss">
+        <h2>🐉 BOSS: Dreadwing</h2>
+        <p>Only the worthy may face the ancient wyrm.</p>
+        <div class="boss-container hidden" id="boss-battle">
+          <div class="boss-area">
+            <div class="boss-sprite">🐉</div>
+            <div class="boss-health-bar">
+              <div class="boss-health-fill" style="width: 100%"></div>
+            </div>
+            <div class="boss-health-text">Dreadwing: 100/100 HP</div>
+          </div>
+          <div class="player-area">
+            <div class="player-sprite" id="player-sprite">⚔️</div>
+            <div class="player-health-bar">
+              <div class="player-health-fill" style="width: 100%"></div>
+            </div>
+            <div class="player-health-text" id="player-health-text">HP: 50/50</div>
+          </div>
+          <div class="boss-combat-actions">
+            <button class="boss-attack">⚔️ Attack</button>
+            <button class="boss-defend">🛡️ Defend</button>
+            <button class="boss-special">✨ Ultimate</button>
+            <button class="boss-heal">💚 Heal</button>
+          </div>
+          <div class="boss-message"></div>
+        </div>
+        <div class="badge">locked</div>
+      </section>
+    </main>
+
+    <footer>✨ scroll, resize, conquer ✨</footer>
+  </div>
+
+  <!-- Audio elements (simulated) -->
+  <div style="display: none;">
+    <audio id="sound-collect" preload="auto"></audio>
+    <audio id="sound-battle" preload="auto"></audio>
+    <audio id="sound-boss" preload="auto"></audio>
+    <audio id="sound-victory" preload="auto"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
